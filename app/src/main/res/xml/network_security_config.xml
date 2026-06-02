@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">badssl.com</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">gMmmm0NeAsTPXOXc+MdUiukZBAnYN2Si1xSUTU3VKfQ=</pin>
+            <pin digest="SHA-256">k3XnEYQCK79AtL9GYnT/nyhsabas03V+bhRQYHQbpXU=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>
