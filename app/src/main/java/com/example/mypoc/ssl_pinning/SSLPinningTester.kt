@@ -32,7 +32,7 @@ class SSLPinningTester {
 /*----------------------------------------------------------------*/
 
     // 1. Load your certificate from the assets folder
-    val cf = CertificateFactory.getInstance("X.509")
+    /*val cf = CertificateFactory.getInstance("X.509")
     val certInputStream: InputStream = Application().assets.open("server_certificate.crt")
     val certificate = certInputStream.use { cf.generateCertificate(it) }
 
@@ -56,12 +56,12 @@ class SSLPinningTester {
     // 5. Create an SSLContext using the TrustManager
     val sslContext = SSLContext.getInstance("TLS").apply {
         init(null, tmf.trustManagers, null)
-    }
+    }*/
 
     /*-------------------------------------------------------------------------------*/
     val client = OkHttpClient.Builder()
         .certificatePinner(certificatePinner) // use in case of key pinning
-        .sslSocketFactory(sslContext.socketFactory,trustManager) // use in case of certificate pinning // don't use both at a time
+       // .sslSocketFactory(sslContext.socketFactory,trustManager) // use in case of certificate pinning // don't use both at a time
         .addInterceptor(HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
         })
