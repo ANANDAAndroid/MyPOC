@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import com.example.mypoc.google_map_auto_complete_new.screen.PlaceSearchScreen
 import com.example.mypoc.ssl_pinning.SSLPinningScreen
 import com.example.mypoc.ui.theme.MyPOCTheme
+import com.google.android.libraries.places.api.model.Place
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +22,8 @@ class MainActivity : ComponentActivity() {
             MyPOCTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding)) {
-                        SSLPinningScreen()
+                        //SSLPinningScreen()
+                        PlaceSearchScreen()
                     }
                 }
             }
