@@ -45,6 +45,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -59,7 +60,7 @@ dependencies {
 
     implementation(libs.face.detection)
     implementation(libs.tensorflow.lite)
-    implementation(libs.tensorflow.lite.gpu)
+    //implementation(libs.tensorflow.lite.gpu)
     implementation(libs.tensorflow.lite.metadata)
     implementation(libs.tensorflow.lite.support)
     implementation(libs.kotlinx.coroutines.play.services)

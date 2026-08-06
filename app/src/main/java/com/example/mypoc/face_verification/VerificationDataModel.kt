@@ -11,7 +11,9 @@ data class ExtractedIdData(
     val rawText: String,
     val parsedName: String?,
     val parsedAddress: String?,
-    val parsedDob: String?
+    val parsedDob: String?,
+    val docNo: String? = null,
+    val expiryDate: String? = null
 )
 
 data class TextVerificationResult(

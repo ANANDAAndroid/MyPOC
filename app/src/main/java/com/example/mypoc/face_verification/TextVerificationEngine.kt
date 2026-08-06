@@ -19,8 +19,10 @@ class TextVerificationEngine {
         val parsedDob = extractDateOfBirth(rawText)
         val parsedName = extractNameCandidate(rawText)
         val parsedAddress = extractAddressLines(rawText)
+        val docNo = extractDocNo(rawText)
+        val expiryDate = extractExpiryDate(rawText)
 
-        return ExtractedIdData(rawText, parsedName, parsedAddress, parsedDob)
+        return ExtractedIdData(rawText, parsedName, parsedAddress, parsedDob, docNo, expiryDate)
     }
 
     fun verifyDetails(expected: UserInputData, extracted: ExtractedIdData): TextVerificationResult {
@@ -37,7 +39,7 @@ class TextVerificationEngine {
         // 3. DOB Verification
         val cleanExpectedDob = expected.expectedDob.replace(Regex("[^0-9]"), "")
         val cleanExtractedDob = (extracted.parsedDob ?: extracted.rawText).replace(Regex("[^0-9]"), "")
-        val isDobMatched = cleanExtractedDob.contains(cleanExpectedDob)
+        val isDobMatched = cleanExpectedDob.isNotEmpty() && cleanExtractedDob.contains(cleanExpectedDob)
 
         val isNamePassed = nameScore >= 0.75
         val isAddressPassed = addressScore >= 0.65
@@ -74,6 +76,24 @@ class TextVerificationEngine {
             line.contains("PIN", ignoreCase = true) ||
             line.contains("ZIP", ignoreCase = true)
         }.joinToString(" ")
+    }
+
+    private fun extractDocNo(text: String): String? {
+        val docRegex = Pattern.compile("\\b([A-Z]{2}-\\d{9}|[A-Z]{1}\\d{8})\\b")
+        val matcher = docRegex.matcher(text)
+        return if (matcher.find()) matcher.group(1) else null
+    }
+
+    private fun extractExpiryDate(text: String): String? {
+        val expiryRegex = Pattern.compile("\\b(\\d{2}[/-]\\d{2}[/-]\\d{4})\\b")
+        val matcher = expiryRegex.matcher(text)
+        // Find the second date if possible, as the first is usually DOB
+        var count = 0
+        while (matcher.find()) {
+            count++
+            if (count == 2) return matcher.group(1)
+        }
+        return null
     }
 
     private fun normalizeText(str: String): String {
